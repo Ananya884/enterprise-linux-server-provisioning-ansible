@@ -1,0 +1,13 @@
+---
+# tasks file for roles/services
+- name: start and enable apache service
+  service:
+    name: httpd
+    state: started
+    enabled: yes
+
+- name: start and enable ftp services
+  service: 
+    name: vsftpd
+    state: started
+    enabled: yes

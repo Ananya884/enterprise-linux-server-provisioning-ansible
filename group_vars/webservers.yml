@@ -1,0 +1,12 @@
+group_name: developers
+
+users:
+  - john
+  - alice
+  - bob
+
+web_package: httpd
+ftp_package: vsftpd
+
+web_service: httpd
+ftp_service: vsftpd

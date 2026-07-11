@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Enterprise Linux Project</title>
+</head>
+<body>
+     <h1>Welcome to my Enterprise Linux Server</h1>
+     <p><b>Hostname:</b> {{ ansible_hostname }}</p>
+     <p><b>IP Address:</b> {{ ansible_default_ipv4.address }} </p>
+     <p><b>Operating System:</b> {{ ansible_distribution }}</p>
+     <p><b>Kernel Version:</b> {{ ansible_kernel }}</p>
+     <p><b>provisioned using ansible</b></p>
+</body>
+</html>

@@ -1,0 +1,34 @@
+---
+# tasks file for roles/lvm
+- name: install lvm package
+  dnf: 
+    name: lvm2
+    state: present
+
+- name: create volume group
+  ivg: 
+    vg: data_vg
+    pvs: /dev/sdb
+
+- name: create logical volume
+  lvol:
+    vg: data_vg
+    lv: data_lv
+    size: 2G
+
+- name: create XFS filesystem
+  filesystem:
+    fstype: xfs
+    dev: /dev/data_vg/data_lv
+
+- name: create mount directory
+  file:
+    path: /data
+    state: directory
+
+- name: mount filesystem
+  mount:
+    path: /data
+    src: /dev/data_vg/data_lv
+    fstype: xfs
+    state: mounted

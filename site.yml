@@ -1,0 +1,11 @@
+- name: Enterprise linux server provisioning
+  hosts: webservers
+  become: yes
+
+  roles:
+    - users
+    - packages
+    - services
+    - firewall
+    - apache
+    - backup

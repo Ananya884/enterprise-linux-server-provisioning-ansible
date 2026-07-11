@@ -1,0 +1,11 @@
+---
+# tasks file for roles/packages
+- name: install apache webserver
+  dnf:
+    name: httpd
+    state: present
+
+- name: install FTP server
+  dnf:
+    name: vsftpd
+    state: present

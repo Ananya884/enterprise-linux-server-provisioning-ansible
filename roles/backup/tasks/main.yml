@@ -1,0 +1,16 @@
+---
+# tasks file for roles/backup
+- name: create backup directory
+  file:
+    path: /backup
+    state: directory
+    owner: root
+    group: root
+    mode: '0755'
+
+- name: schedule daily website backup
+  cron:
+    name: "apache website backup"
+    minute: "0"
+    hour: "2"
+    job: "tar -czf /bacup/web_backup_$(date +\\%F).tar.gz /var/www/html"
