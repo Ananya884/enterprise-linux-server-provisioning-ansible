@@ -2,40 +2,35 @@
 
 ## Project Overview
 
-This project automates Enterprise Linux server provisioning using Ansible roles. It installs required packages, creates users, configures services, deploys a web server, configures the firewall, and schedules automated backups.
+This project automates the provisioning and configuration of an Enterprise Linux server using Ansible. It demonstrates Infrastructure as Code (IaC) principles by configuring a server with Apache, FTP, firewall rules, user management, and automated backups.
 
 ## Features
 
-- User and Group Management
-- Apache Web Server Installation
-- FTP Server Installation
-- Service Management
-- Firewall Configuration
-- Dynamic Website Deployment using Jinja2 Templates
-- Automated Website Backup using Cron
-- Ansible Roles
-- Variables using group_vars
-- Ansible Vault
-- Handlers
+- Create Linux users and groups
+- Install Apache HTTP Server
+- Install VSFTPD (FTP Server)
+- Start and enable required services
+- Configure Firewall (HTTP and FTP)
+- Deploy a custom web page
+- Create backup directory
+- Schedule automatic daily website backups using Cron
+- Organized using reusable Ansible Roles
 
-## Technologies
+## Technologies Used
 
-- Linux (Rocky Linux / RHEL)
 - Ansible
-- Apache (httpd)
+- Rocky Linux
+- Apache HTTP Server
 - VSFTPD
 - Firewalld
-- Jinja2 Templates
 - Cron
 
 ## Project Structure
 
 ```
 enterprise/
-├── ansible.cfg
-├── inventory
-├── site.yml
 ├── group_vars/
+├── inventory
 ├── roles/
 │   ├── users/
 │   ├── packages/
@@ -43,37 +38,79 @@ enterprise/
 │   ├── firewall/
 │   ├── apache/
 │   └── backup/
+├── site.yml
+└── README.md
 ```
 
-## Roles
+## How to Run
 
-### Users
-Creates users and groups.
+Clone the repository:
 
-### Packages
-Installs Apache and VSFTPD.
+```bash
+git clone https://github.com/Ananya884/enterprise-linux-server-provisioning-ansible.git
+```
 
-### Services
-Starts and enables services.
+Go to the project directory:
 
-### Firewall
-Allows HTTP service.
+```bash
+cd enterprise-linux-server-provisioning-ansible
+```
 
-### Apache
-Deploys a dynamic web page using Jinja2.
+Run the playbook:
 
-### Backup
-Creates a backup directory and schedules a daily backup.
+```bash
+ansible-playbook -i inventory site.yml
+```
 
 ## Verification
 
-- Apache service running
-- FTP service running
-- Firewall configured
-- Website accessible
-- Backup scheduled
-- Dynamic web page displayed
+Verify Apache:
+
+```bash
+systemctl status httpd
+```
+
+Verify FTP:
+
+```bash
+systemctl status vsftpd
+```
+
+Verify Firewall:
+
+```bash
+firewall-cmd --list-services
+```
+
+Verify Backup Cron Job:
+
+```bash
+crontab -l
+```
+
+## Sample Output
+
+The deployed web page displays:
+
+- Hostname
+- IP Address
+- Operating System
+- Kernel Version
+- Provisioned using Ansible
+
+## Skills Demonstrated
+
+- Linux Administration
+- Configuration Management
+- Infrastructure as Code (IaC)
+- Ansible Roles
+- Service Management
+- Firewall Configuration
+- Backup Automation
+- Git & GitHub
 
 ## Author
 
-Ananya M S
+**Ananya M S**
+
+GitHub: https://github.com/Ananya884
